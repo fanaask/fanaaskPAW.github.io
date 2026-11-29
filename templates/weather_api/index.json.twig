@@ -1,0 +1,17 @@
+{
+    "city": "{{ city }}",
+    "country": "{{ country }}",
+    "forecast": [
+        {% for m in forecast %}
+        {
+            "date": "{{ m.date|date('Y-m-d')|raw }}",
+            "celsius": "{{ m.temperature|raw }}",
+            "fahrenheit": "{{ m.fahrenheit|raw }}",
+            "pressure": "{{ m.pressure }}",
+            "wind": "{{ m.wind }}",
+            "humidity": "{{ m.humidity }}"
+        }{% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    ]
+}
