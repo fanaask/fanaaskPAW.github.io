@@ -1,0 +1,5 @@
+city,country,date,celsius,fahrenheit,pressure,wind,humidity
+{% for m in forecast -%}
+    {{ city }},
+    {{- country }}, {{- m.date|date('Y-m-d') }}, {{- m.temperature }}, {{- m.fahrenheit }}, {{- m.pressure }}, {{- m.wind }}, {{- m.humidity }}
+{% endfor -%}

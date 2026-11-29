@@ -74,6 +74,11 @@ class Forecast
         return $this;
     }
 
+    public function getFahrenheit(): ?string
+    {
+        return round(((float) $this->temperature * 9 / 5) + 32, 2);
+    }
+
     public function getPressure(): ?string
     {
         return $this->pressure;
